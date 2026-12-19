@@ -5,9 +5,18 @@ import java.time.LocalDate;
 import ma.glsid.ap6.strategy.HistoryStrategy;
 import ma.glsid.ap6.strategy.ScoringStrategy;
 import org.junit.Test;
+import org.junit.After;
+import org.junit.Before;
+import ma.glsid.ap6.security.SecurityContext;
 import static org.junit.Assert.*;
 
 public class AgentTest {
+    @Before
+    public void login() { SecurityContext.login("admin", "admin123"); }
+
+    @After
+    public void logout() { SecurityContext.logout(); }
+
     private Transaction transaction(String id, String amount, TransactionType type) {
         return Transaction.builder().id(id).date(LocalDate.of(2026, 1, 1))
                 .montant(new BigDecimal(amount)).type(type).build();

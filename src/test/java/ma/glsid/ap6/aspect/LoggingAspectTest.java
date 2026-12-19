@@ -8,9 +8,18 @@ import ma.glsid.ap6.model.Agent;
 import ma.glsid.ap6.model.Transaction;
 import ma.glsid.ap6.model.TransactionType;
 import org.junit.Test;
+import org.junit.After;
+import org.junit.Before;
+import ma.glsid.ap6.security.SecurityContext;
 import static org.junit.Assert.assertTrue;
 
 public class LoggingAspectTest {
+    @Before
+    public void login() { SecurityContext.login("admin", "admin123"); }
+
+    @After
+    public void logout() { SecurityContext.logout(); }
+
     @Test
     public void logsDurationForAnnotatedMethod() throws Exception {
         PrintStream original = System.out;

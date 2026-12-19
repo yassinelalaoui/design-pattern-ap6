@@ -2,9 +2,18 @@ package ma.glsid.ap6.model;
 
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.Test;
+import org.junit.After;
+import org.junit.Before;
+import ma.glsid.ap6.security.SecurityContext;
 import static org.junit.Assert.*;
 
 public class ContainerTest {
+    @Before
+    public void login() { SecurityContext.login("admin", "admin123"); }
+
+    @After
+    public void logout() { SecurityContext.logout(); }
+
     @Test
     public void singletonStoresFindsAndRemovesAgents() {
         Container container = Container.getInstance();
