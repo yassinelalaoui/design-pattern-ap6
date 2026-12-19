@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.TreeMap;
+import ma.glsid.ap6.aspect.Log;
 import ma.glsid.ap6.display.HDMI;
 
 public final class Container {
@@ -22,6 +23,7 @@ public final class Container {
 
     public static Container getInstance() { return INSTANCE; }
 
+    @Log
     public synchronized void addAgent(Agent agent) {
         Objects.requireNonNull(agent, "L'agent est obligatoire");
         if (agents.containsKey(agent.getName())) {
@@ -30,6 +32,7 @@ public final class Container {
         agents.put(agent.getName(), agent);
     }
 
+    @Log
     public synchronized Optional<Agent> removeAgent(String name) {
         return Optional.ofNullable(agents.remove(name));
     }

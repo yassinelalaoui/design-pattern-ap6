@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import ma.glsid.ap6.aspect.Log;
 import ma.glsid.ap6.observer.TransactionEvent;
 import ma.glsid.ap6.observer.TransactionObserver;
 import ma.glsid.ap6.strategy.DefaultStrategy;
@@ -33,6 +34,7 @@ public final class Agent implements TransactionObserver {
         return Collections.unmodifiableList(new ArrayList<>(transactions.values()));
     }
 
+    @Log
     public void addTransaction(Transaction transaction) {
         Objects.requireNonNull(transaction, "La transaction est obligatoire");
         List<TransactionObserver> observers;
@@ -57,6 +59,7 @@ public final class Agent implements TransactionObserver {
         if (failure != null) throw failure;
     }
 
+    @Log
     public synchronized Optional<Transaction> getLargestTransaction() {
         Transaction largest = null;
         for (Transaction transaction : transactions.values()) {
