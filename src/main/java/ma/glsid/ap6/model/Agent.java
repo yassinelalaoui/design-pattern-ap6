@@ -9,12 +9,14 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import ma.glsid.ap6.aspect.Log;
+import ma.glsid.ap6.aspect.Cachable;
+import ma.glsid.ap6.aspect.Versioned;
 import ma.glsid.ap6.observer.TransactionEvent;
 import ma.glsid.ap6.observer.TransactionObserver;
 import ma.glsid.ap6.strategy.DefaultStrategy;
 import ma.glsid.ap6.strategy.NotificationStrategy;
 
-public final class Agent implements TransactionObserver {
+public final class Agent implements TransactionObserver, Versioned {
     private final String name;
     private final LinkedHashMap<String, Transaction> transactions = new LinkedHashMap<>();
     private final Set<TransactionObserver> subscribers = new LinkedHashSet<>();
@@ -60,6 +62,7 @@ public final class Agent implements TransactionObserver {
     }
 
     @Log
+    @Cachable
     public synchronized Optional<Transaction> getLargestTransaction() {
         Transaction largest = null;
         for (Transaction transaction : transactions.values()) {
@@ -70,6 +73,7 @@ public final class Agent implements TransactionObserver {
         return Optional.ofNullable(largest);
     }
 
+    @Override
     public synchronized long getRevision() { return revision; }
 
     public synchronized boolean subscribe(Agent observer) {
